@@ -2,7 +2,7 @@ import functions from '@google-cloud/functions-framework'
 import jwt from'jsonwebtoken'
 import sgMail from '@sendgrid/mail'
 
-sgMail.setApiKey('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')
+sgMail.setApiKey('<<sendgrtid api>>')
 
 functions.http('sendemail', async (req, res) => {
   try {
