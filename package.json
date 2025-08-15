@@ -1,0 +1,19 @@
+{
+  "name": "sendemail",
+  "version": "1.0.0",
+  "description": "This is a webhook listener for transactional emails",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "deploy": "cross-env Function_Name=$npm_package_name gcloud functions deploy $npm_package_name --memory 128Mi --region us-central1 --allow-unauthenticated --trigger-http --entry-point $npm_package_name --source . --runtime nodejs20 --gen2 --service-account paypal-webhook-email-function@logical-graph-392816.iam.gserviceaccount.com --stage-bucket compass-of-truth-functions "
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@google-cloud/functions-framework": "^3.3.0",
+    "@sendgrid/mail": "^7.7.0",
+    "cross-env": "^7.0.3",
+    "googleapis": "^105.0.0",
+    "jsonwebtoken": "^9.0.1"
+  }
+}
